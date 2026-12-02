@@ -3,6 +3,7 @@
 import json
 import os
 import sys
+from datetime import date
 from pathlib import Path
 
 # Set TODO_FILE to keep your tasks somewhere else, e.g. TODO_FILE=~/tasks.json
@@ -34,7 +35,8 @@ def color(text, code):
 
 def format_task(n, t):
     mark = PRIORITY_MARK[t.get("priority", "low")]
-    line = f"{n}. [{'x' if t['done'] else ' '}] {t['title']}{mark}"
+    added = f"  (added {t['added']})" if "added" in t else ""
+    line = f"{n}. [{'x' if t['done'] else ' '}] {t['title']}{mark}{added}"
     if t["done"]:
         return color(line, GRAY)
     if t.get("priority") == "high":
@@ -54,7 +56,7 @@ def get_index(tasks, arg):
 
 
 def cmd_add(tasks, args):
-    tasks.append({"title": " ".join(args), "done": False})
+    tasks.append({"title": " ".join(args), "done": False, "added": date.today().isoformat()})
     save(tasks)
     print("Added.")
 
