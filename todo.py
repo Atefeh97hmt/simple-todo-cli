@@ -32,13 +32,17 @@ def main(argv):
         removed = tasks.pop(int(argv[1]) - 1)
         save(tasks)
         print(f"Removed: {removed['title']}")
+    elif cmd == "clear":
+        tasks = [t for t in tasks if not t["done"]]
+        save(tasks)
+        print("Removed finished tasks.")
     elif cmd == "list":
         if not tasks:
             print("No tasks yet.")
         for n, t in enumerate(tasks, 1):
             print(f"{n}. [{'x' if t['done'] else ' '}] {t['title']}")
     else:
-        print("Usage: python todo.py [list | add <task> | done <n> | remove <n>]")
+        print("Usage: python todo.py [list | add <task> | done <n> | remove <n> | clear]")
 
 
 if __name__ == "__main__":
