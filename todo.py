@@ -6,7 +6,7 @@ from pathlib import Path
 
 DB = Path(__file__).with_name("tasks.json")
 
-USAGE = "Usage: python todo.py [list | add <task> | done <n> | undone <n> | edit <n> <text> | remove <n> | clear]"
+USAGE = "Usage: python todo.py [list | add <task> | done <n> | undone <n> | edit <n> <text> | remove <n> | clear | stats]"
 
 
 def load():
@@ -70,6 +70,13 @@ def cmd_list(tasks, args):
         print(f"{n}. [{'x' if t['done'] else ' '}] {t['title']}")
 
 
+def cmd_stats(tasks, args):
+    done = sum(t["done"] for t in tasks)
+    total = len(tasks)
+    percent = round(100 * done / total) if total else 0
+    print(f"{done}/{total} tasks done ({percent}%)")
+
+
 # command name -> (function, minimum number of arguments)
 COMMANDS = {
     "add": (cmd_add, 1),
@@ -79,6 +86,7 @@ COMMANDS = {
     "remove": (cmd_remove, 1),
     "clear": (cmd_clear, 0),
     "list": (cmd_list, 0),
+    "stats": (cmd_stats, 0),
 }
 
 
