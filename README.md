@@ -1,5 +1,7 @@
 # Simple To-Do CLI
 
+![Tests](https://github.com/Atefeh97hmt/simple-todo-cli/actions/workflows/tests.yml/badge.svg)
+
 A tiny command-line to-do list written in Python (no dependencies).
 
 ## Usage
