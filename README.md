@@ -5,6 +5,7 @@ A tiny command-line to-do list written in Python (no dependencies).
 ## Usage
 
 ```bash
+python todo.py help    # list all commands
 python todo.py add Buy milk
 python todo.py list
 python todo.py done 1
