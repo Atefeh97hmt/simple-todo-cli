@@ -18,6 +18,11 @@ python todo.py search milk
 ```
 
 Tasks are stored in `tasks.json` next to the script.
+To store them somewhere else, set `TODO_FILE`:
+
+```bash
+export TODO_FILE=~/my-tasks.json
+```
 
 ## Tests
 
