@@ -21,9 +21,23 @@ PRIORITIES = ["low", "medium", "high"]
 PRIORITY_MARK = {"low": "", "medium": " (!)", "high": " (!!!)"}
 
 
+# Colors only when printing to a real terminal (not when piped to a file).
+USE_COLOR = sys.stdout.isatty()
+GRAY, RED, RESET = "\033[90m", "\033[31m", "\033[0m"
+
+
+def color(text, code):
+    return f"{code}{text}{RESET}" if USE_COLOR else text
+
+
 def format_task(n, t):
     mark = PRIORITY_MARK[t.get("priority", "low")]
-    return f"{n}. [{'x' if t['done'] else ' '}] {t['title']}{mark}"
+    line = f"{n}. [{'x' if t['done'] else ' '}] {t['title']}{mark}"
+    if t["done"]:
+        return color(line, GRAY)
+    if t.get("priority") == "high":
+        return color(line, RED)
+    return line
 
 
 def get_index(tasks, arg):
