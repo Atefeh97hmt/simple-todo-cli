@@ -122,6 +122,23 @@ def cmd_stats(tasks, args):
     print(f"{done}/{total} tasks done ({percent}%)")
 
 
+HELP = """Commands:
+  list                       show all tasks (default)
+  add <task>                 add a new task
+  done <n> / undone <n>      mark task n as done / not done
+  edit <n> <text>            rename task n
+  priority <n> <level>       set priority: low, medium or high
+  remove <n>                 delete task n
+  clear                      delete all finished tasks
+  search <text>              find tasks containing text
+  stats                      show how many tasks are done
+  help                       show this message"""
+
+
+def cmd_help(tasks, args):
+    print(HELP)
+
+
 # command name -> (function, minimum number of arguments)
 COMMANDS = {
     "add": (cmd_add, 1),
@@ -134,6 +151,7 @@ COMMANDS = {
     "list": (cmd_list, 0),
     "stats": (cmd_stats, 0),
     "search": (cmd_search, 1),
+    "help": (cmd_help, 0),
 }
 
 
@@ -141,6 +159,7 @@ def main(argv):
     cmd, args = (argv[0], argv[1:]) if argv else ("list", [])
     if cmd not in COMMANDS or len(args) < COMMANDS[cmd][1]:
         print(USAGE)
+        print("Run 'python todo.py help' for details.")
         return
     COMMANDS[cmd][0](load(), args)
 
