@@ -9,7 +9,7 @@ from pathlib import Path
 # Set TODO_FILE to keep your tasks somewhere else, e.g. TODO_FILE=~/tasks.json
 DB = Path(os.environ.get("TODO_FILE", Path(__file__).with_name("tasks.json"))).expanduser()
 
-USAGE = "Usage: python todo.py [list | add <task> | done <n> | undone <n> | edit <n> <text> | priority <n> <low|medium|high> | remove <n> | clear | stats | search <text>]"
+USAGE = "Usage: python todo.py [list | add <task> | done <n> | undone <n> | edit <n> <text> | priority <n> <low|medium|high> | remove <n> | clear | stats | search <text> | help]"
 
 
 def load():
