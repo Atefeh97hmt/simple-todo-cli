@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """A tiny command-line to-do list. Tasks are saved in tasks.json."""
 import json
+import os
 import sys
 from pathlib import Path
 
-DB = Path(__file__).with_name("tasks.json")
+# Set TODO_FILE to keep your tasks somewhere else, e.g. TODO_FILE=~/tasks.json
+DB = Path(os.environ.get("TODO_FILE", Path(__file__).with_name("tasks.json"))).expanduser()
 
 USAGE = "Usage: python todo.py [list | add <task> | done <n> | undone <n> | edit <n> <text> | priority <n> <low|medium|high> | remove <n> | clear | stats | search <text>]"
 
