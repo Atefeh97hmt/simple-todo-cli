@@ -13,6 +13,7 @@ python todo.py edit 1 Buy oat milk
 python todo.py remove 1
 python todo.py clear   # remove finished tasks
 python todo.py stats   # show progress
+python todo.py search milk
 ```
 
 Tasks are stored in `tasks.json` next to the script.
