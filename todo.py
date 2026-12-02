@@ -6,6 +6,8 @@ from pathlib import Path
 
 DB = Path(__file__).with_name("tasks.json")
 
+USAGE = "Usage: python todo.py [list | add <task> | done <n> | remove <n> | clear]"
+
 
 def load():
     return json.loads(DB.read_text()) if DB.exists() else []
@@ -15,34 +17,63 @@ def save(tasks):
     DB.write_text(json.dumps(tasks, indent=2, ensure_ascii=False))
 
 
-def main(argv):
-    tasks = load()
-    cmd = argv[0] if argv else "list"
+def get_index(tasks, arg):
+    """Turn a 1-based task number from the user into a list index."""
+    try:
+        i = int(arg) - 1
+    except ValueError:
+        raise SystemExit(f"Error: '{arg}' is not a number.")
+    if not 0 <= i < len(tasks):
+        raise SystemExit(f"Error: there is no task {arg}.")
+    return i
 
-    if cmd == "add" and len(argv) > 1:
-        tasks.append({"title": " ".join(argv[1:]), "done": False})
-        save(tasks)
-        print("Added.")
-    elif cmd == "done" and len(argv) > 1:
-        i = int(argv[1]) - 1
-        tasks[i]["done"] = True
-        save(tasks)
-        print("Marked as done.")
-    elif cmd == "remove" and len(argv) > 1:
-        removed = tasks.pop(int(argv[1]) - 1)
-        save(tasks)
-        print(f"Removed: {removed['title']}")
-    elif cmd == "clear":
-        tasks = [t for t in tasks if not t["done"]]
-        save(tasks)
-        print("Removed finished tasks.")
-    elif cmd == "list":
-        if not tasks:
-            print("No tasks yet.")
-        for n, t in enumerate(tasks, 1):
-            print(f"{n}. [{'x' if t['done'] else ' '}] {t['title']}")
-    else:
-        print("Usage: python todo.py [list | add <task> | done <n> | remove <n> | clear]")
+
+def cmd_add(tasks, args):
+    tasks.append({"title": " ".join(args), "done": False})
+    save(tasks)
+    print("Added.")
+
+
+def cmd_done(tasks, args):
+    tasks[get_index(tasks, args[0])]["done"] = True
+    save(tasks)
+    print("Marked as done.")
+
+
+def cmd_remove(tasks, args):
+    removed = tasks.pop(get_index(tasks, args[0]))
+    save(tasks)
+    print(f"Removed: {removed['title']}")
+
+
+def cmd_clear(tasks, args):
+    save([t for t in tasks if not t["done"]])
+    print("Removed finished tasks.")
+
+
+def cmd_list(tasks, args):
+    if not tasks:
+        print("No tasks yet.")
+    for n, t in enumerate(tasks, 1):
+        print(f"{n}. [{'x' if t['done'] else ' '}] {t['title']}")
+
+
+# command name -> (function, minimum number of arguments)
+COMMANDS = {
+    "add": (cmd_add, 1),
+    "done": (cmd_done, 1),
+    "remove": (cmd_remove, 1),
+    "clear": (cmd_clear, 0),
+    "list": (cmd_list, 0),
+}
+
+
+def main(argv):
+    cmd, args = (argv[0], argv[1:]) if argv else ("list", [])
+    if cmd not in COMMANDS or len(args) < COMMANDS[cmd][1]:
+        print(USAGE)
+        return
+    COMMANDS[cmd][0](load(), args)
 
 
 if __name__ == "__main__":
