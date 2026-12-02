@@ -6,7 +6,7 @@ from pathlib import Path
 
 DB = Path(__file__).with_name("tasks.json")
 
-USAGE = "Usage: python todo.py [list | add <task> | done <n> | undone <n> | edit <n> <text> | remove <n> | clear | stats | search <text>]"
+USAGE = "Usage: python todo.py [list | add <task> | done <n> | undone <n> | edit <n> <text> | priority <n> <low|medium|high> | remove <n> | clear | stats | search <text>]"
 
 
 def load():
@@ -15,6 +15,15 @@ def load():
 
 def save(tasks):
     DB.write_text(json.dumps(tasks, indent=2, ensure_ascii=False))
+
+
+PRIORITIES = ["low", "medium", "high"]
+PRIORITY_MARK = {"low": "", "medium": " (!)", "high": " (!!!)"}
+
+
+def format_task(n, t):
+    mark = PRIORITY_MARK[t.get("priority", "low")]
+    return f"{n}. [{'x' if t['done'] else ' '}] {t['title']}{mark}"
 
 
 def get_index(tasks, arg):
@@ -52,6 +61,15 @@ def cmd_edit(tasks, args):
     print("Updated.")
 
 
+def cmd_priority(tasks, args):
+    level = args[1].lower()
+    if level not in PRIORITIES:
+        raise SystemExit(f"Error: priority must be one of {', '.join(PRIORITIES)}.")
+    tasks[get_index(tasks, args[0])]["priority"] = level
+    save(tasks)
+    print(f"Priority set to {level}.")
+
+
 def cmd_remove(tasks, args):
     removed = tasks.pop(get_index(tasks, args[0]))
     save(tasks)
@@ -67,7 +85,7 @@ def cmd_list(tasks, args):
     if not tasks:
         print("No tasks yet.")
     for n, t in enumerate(tasks, 1):
-        print(f"{n}. [{'x' if t['done'] else ' '}] {t['title']}")
+        print(format_task(n, t))
 
 
 def cmd_search(tasks, args):
@@ -76,7 +94,7 @@ def cmd_search(tasks, args):
     if not found:
         print("No matching tasks.")
     for n, t in found:
-        print(f"{n}. [{'x' if t['done'] else ' '}] {t['title']}")
+        print(format_task(n, t))
 
 
 def cmd_stats(tasks, args):
@@ -92,6 +110,7 @@ COMMANDS = {
     "done": (cmd_done, 1),
     "undone": (cmd_undone, 1),
     "edit": (cmd_edit, 2),
+    "priority": (cmd_priority, 2),
     "remove": (cmd_remove, 1),
     "clear": (cmd_clear, 0),
     "list": (cmd_list, 0),
