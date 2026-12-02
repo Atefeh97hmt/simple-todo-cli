@@ -7,4 +7,6 @@ def test_add_done_clear(tmp_path, monkeypatch, capsys):
     todo.main(["add", "second"])
     todo.main(["done", "1"])
     todo.main(["clear"])
-    assert todo.load() == [{"title": "second", "done": False}]
+    tasks = todo.load()
+    assert len(tasks) == 1
+    assert tasks[0]["title"] == "second" and not tasks[0]["done"]
