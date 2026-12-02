@@ -13,3 +13,10 @@ python todo.py clear   # remove finished tasks
 ```
 
 Tasks are stored in `tasks.json` next to the script.
+
+## Tests
+
+```bash
+pip install pytest
+pytest
+```
