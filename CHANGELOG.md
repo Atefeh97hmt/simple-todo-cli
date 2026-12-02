@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0 — 2026-12-02
+
+### Added
+- `version` command
+
 ## 1.0.0 — 2026-12-02
 
 ### Added

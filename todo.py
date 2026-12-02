@@ -9,7 +9,9 @@ from pathlib import Path
 # Set TODO_FILE to keep your tasks somewhere else, e.g. TODO_FILE=~/tasks.json
 DB = Path(os.environ.get("TODO_FILE", Path(__file__).with_name("tasks.json"))).expanduser()
 
-USAGE = "Usage: python todo.py [list | add <task> | done <n> | undone <n> | edit <n> <text> | priority <n> <low|medium|high> | remove <n> | clear | stats | search <text> | help]"
+__version__ = "1.1.0"
+
+USAGE = "Usage: python todo.py [list | add <task> | done <n> | undone <n> | edit <n> <text> | priority <n> <low|medium|high> | remove <n> | clear | stats | search <text> | help | version]"
 
 
 def load():
@@ -132,11 +134,16 @@ HELP = """Commands:
   clear                      delete all finished tasks
   search <text>              find tasks containing text
   stats                      show how many tasks are done
-  help                       show this message"""
+  help                       show this message
+  version                    show the version number"""
 
 
 def cmd_help(tasks, args):
     print(HELP)
+
+
+def cmd_version(tasks, args):
+    print(f"todo {__version__}")
 
 
 # command name -> (function, minimum number of arguments)
@@ -152,6 +159,7 @@ COMMANDS = {
     "stats": (cmd_stats, 0),
     "search": (cmd_search, 1),
     "help": (cmd_help, 0),
+    "version": (cmd_version, 0),
 }
 
 
