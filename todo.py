@@ -6,7 +6,7 @@ from pathlib import Path
 
 DB = Path(__file__).with_name("tasks.json")
 
-USAGE = "Usage: python todo.py [list | add <task> | done <n> | undone <n> | remove <n> | clear]"
+USAGE = "Usage: python todo.py [list | add <task> | done <n> | undone <n> | edit <n> <text> | remove <n> | clear]"
 
 
 def load():
@@ -46,6 +46,12 @@ def cmd_undone(tasks, args):
     print("Marked as not done.")
 
 
+def cmd_edit(tasks, args):
+    tasks[get_index(tasks, args[0])]["title"] = " ".join(args[1:])
+    save(tasks)
+    print("Updated.")
+
+
 def cmd_remove(tasks, args):
     removed = tasks.pop(get_index(tasks, args[0]))
     save(tasks)
@@ -69,6 +75,7 @@ COMMANDS = {
     "add": (cmd_add, 1),
     "done": (cmd_done, 1),
     "undone": (cmd_undone, 1),
+    "edit": (cmd_edit, 2),
     "remove": (cmd_remove, 1),
     "clear": (cmd_clear, 0),
     "list": (cmd_list, 0),
