@@ -6,7 +6,7 @@ from pathlib import Path
 
 DB = Path(__file__).with_name("tasks.json")
 
-USAGE = "Usage: python todo.py [list | add <task> | done <n> | undone <n> | edit <n> <text> | remove <n> | clear | stats]"
+USAGE = "Usage: python todo.py [list | add <task> | done <n> | undone <n> | edit <n> <text> | remove <n> | clear | stats | search <text>]"
 
 
 def load():
@@ -70,6 +70,15 @@ def cmd_list(tasks, args):
         print(f"{n}. [{'x' if t['done'] else ' '}] {t['title']}")
 
 
+def cmd_search(tasks, args):
+    word = " ".join(args).lower()
+    found = [(n, t) for n, t in enumerate(tasks, 1) if word in t["title"].lower()]
+    if not found:
+        print("No matching tasks.")
+    for n, t in found:
+        print(f"{n}. [{'x' if t['done'] else ' '}] {t['title']}")
+
+
 def cmd_stats(tasks, args):
     done = sum(t["done"] for t in tasks)
     total = len(tasks)
@@ -87,6 +96,7 @@ COMMANDS = {
     "clear": (cmd_clear, 0),
     "list": (cmd_list, 0),
     "stats": (cmd_stats, 0),
+    "search": (cmd_search, 1),
 }
 
 
